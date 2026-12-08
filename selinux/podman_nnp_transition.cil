@@ -1,0 +1,10 @@
+; Allow unconfined_t processes running with NoNewPrivileges to transition into
+; the pasta and container runtime domains.
+; prometheus-podman-exporter runs with NoNewPrivileges=yes and execs these
+; helpers on every scrape. Without this, each exec stays in unconfined_t and
+; logs both an AVC and a SELINUX_ERR (security_bounded_transition) record.
+; Permissions captured from AVC denials:
+;   avc: denied { nnp_transition } tcontext=...:pasta_t tclass=process2
+;   avc: denied { nnp_transition } tcontext=...:container_runtime_t tclass=process2
+(allow unconfined_t pasta_t (process2 (nnp_transition)))
+(allow unconfined_t container_runtime_t (process2 (nnp_transition)))
