@@ -7,6 +7,9 @@ After=network-online.target ssh-generate-identity.service
 Type=oneshot
 Restart=on-failure
 RestartSec=30
+# Oneshot units have no start timeout by default, so a hung git clone/fetch
+# would never fail and Restart= would never fire.
+TimeoutStartSec=60
 User=root
 NoNewPrivileges=yes
 PrivateTmp=yes
