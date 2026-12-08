@@ -5,7 +5,7 @@ Description=CrowdSec agent + Local API (threat detection for Caddy)
 ConditionPathIsDirectory=/var/lib/homelab-config/crowdsec/acquis.d
 
 [Container]
-Image=docker.io/crowdsecurity/crowdsec:v1.8.2@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4
+Image=docker.io/crowdsecurity/crowdsec:v1.8.3@sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42
 NoNewPrivileges=true
 DropCapability=all
 # ReadOnly=true intentionally omitted: the entrypoint (docker_start.sh) writes
