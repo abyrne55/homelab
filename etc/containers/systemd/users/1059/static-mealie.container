@@ -10,6 +10,10 @@ Image=ghcr.io/abyrne55/static-mealie:main
 # cached image if the pull fails).
 Pull=newer
 Pod=mealie.pod
+# Podman 6 (Fedora 45) fails to create a bind-mount target under /run on a
+# read-only rootfs ("open .../merged/run/secrets/static-mealie-token: No such
+# file or directory"); an explicit tmpfs there gives the mount a place to land.
+Tmpfs=/run/secrets
 Volume=/var/local/lib/mealie/static-mealie/api-key:/run/secrets/static-mealie-token:ro,Z
 Volume=/var/local/lib/mealie/static:/output:z,U
 Environment=SM_MEALIE_URL=http://localhost:9000

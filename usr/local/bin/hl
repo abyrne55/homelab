@@ -295,9 +295,10 @@ cmd_failed() {
   local any=0
 
   echo "=== system ==="
-  # Filter out transient Podman health check units (<container-id>-<random>.service)
-  # which often appear as transiently failed in the first minutes after boot.
-  filter_health_checks() { grep -Ev '^[0-9a-f]{64}-[0-9a-f]+\.service' || true; }
+  # Filter out transient Podman health check units, which often appear as
+  # transiently failed in the first minutes after boot. Podman 5 names them
+  # <container-id>-<random>.service; Podman 6 adds a libpod-healthcheck- prefix.
+  filter_health_checks() { grep -Ev '^(libpod-healthcheck-)?[0-9a-f]{64}-[0-9a-f]+\.service' || true; }
 
   local sys_failed
   sys_failed=$(systemctl list-units --state=failed --no-pager --plain --no-legend 2>/dev/null \
