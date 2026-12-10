@@ -2,6 +2,9 @@
 Description=Static Mealie - generate static recipe site
 After=mealie.service mealie-configure.service
 ConditionPathExists=/var/local/lib/mealie/static-mealie/api-key
+# Identity-bearing settings (SM_OUT_BASE_URL) come from homelab-config
+After=homelab-config-sync.service
+ConditionPathExists=/var/lib/homelab-config/static-mealie/static-mealie.env
 
 [Container]
 Image=ghcr.io/abyrne55/static-mealie:main
@@ -16,6 +19,7 @@ Pod=mealie.pod
 Tmpfs=/run/secrets
 Volume=/var/local/lib/mealie/static-mealie/api-key:/run/secrets/static-mealie-token:ro,Z
 Volume=/var/local/lib/mealie/static:/output:z,U
+EnvironmentFile=/var/lib/homelab-config/static-mealie/static-mealie.env
 Environment=SM_MEALIE_URL=http://localhost:9000
 Environment=SM_CLEAN_SLATE=true
 NoNewPrivileges=true
