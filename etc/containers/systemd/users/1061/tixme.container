@@ -7,7 +7,7 @@ ConditionArchitecture=x86-64
 [Container]
 # Pinned by digest; Renovate bumps it. No AutoUpdate. When the digest changes,
 # re-check the Deno store path used in HealthCmd below.
-Image=ghcr.io/chobbledotcom/tickets:latest@sha256:874d7fe70fb934d0a18f434725bc3c6e31c395511fd57503f28429e87f3d4d5a
+Image=ghcr.io/chobbledotcom/tickets:latest@sha256:b381ba7e2dba30f42e009e9b15025e1edcfab27d657ba0cf872a04155ffe17d7
 PublishPort=20610:3000
 # Internal network: the only route to the internet is the tinyproxy (SumUp only)
 Network=tixme.network
