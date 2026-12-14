@@ -19,6 +19,8 @@ Pod=mealie.pod
 Tmpfs=/run/secrets
 Volume=/var/local/lib/mealie/static-mealie/api-key:/run/secrets/static-mealie-token:ro,Z
 Volume=/var/local/lib/mealie/static:/output:z,U
+# Fonts for recipe.png/list.png; selected in static-mealie.env (homelab-config)
+Volume=/var/lib/homelab-config/static-mealie/fonts:/fonts:ro,z
 EnvironmentFile=/var/lib/homelab-config/static-mealie/static-mealie.env
 Environment=SM_MEALIE_URL=http://localhost:9000
 Environment=SM_CLEAN_SLATE=true
