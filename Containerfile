@@ -7,7 +7,7 @@ FROM quay.io/fedora/fedora-bootc:44
 ARG TARGETARCH
 
 # renovate: datasource=github-releases depName=sigstore/cosign extractVersion=^v(?<version>.*)$
-ARG COSIGN_VERSION=3.1.6
+ARG COSIGN_VERSION=3.1.7
 
 # Install dependencies
 RUN set -eu; \
