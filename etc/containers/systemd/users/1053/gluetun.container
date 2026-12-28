@@ -6,8 +6,10 @@ Image=docker.io/qmcgaw/gluetun:v3.41.4@sha256:b395fc6795b153dbbbee49e30a44b3684d
 Pod=torrent.pod
 # WireGuard requires NET_ADMIN to create tunnel interface in user namespace
 # NET_RAW required for ICMP-based healthchecks
+# NET_BIND_SERVICE required for the internal DNS server on port 53, which gluetun
+# v3.41.4+ uses from program start: without it every lookup is refused
 DropCapability=all
-AddCapability=NET_ADMIN NET_RAW
+AddCapability=NET_ADMIN NET_RAW NET_BIND_SERVICE
 NoNewPrivileges=true
 # TUN device required for WireGuard
 AddDevice=/dev/net/tun
