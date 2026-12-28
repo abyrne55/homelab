@@ -16,7 +16,7 @@ RUN set -eu; \
         arm64) RPM_ARCH="aarch64" ;; \
         *)     echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    SAC_VERSION="1.4.5"; \
+    SAC_VERSION="1.5.0"; \
     curl -fLO "https://github.com/abyrne55/systemd-age-creds/releases/download/v${SAC_VERSION}/systemd-age-creds-${SAC_VERSION}-1.${RPM_ARCH}.rpm" && \
     curl -fL "https://github.com/abyrne55/systemd-age-creds/releases/download/v${SAC_VERSION}/SHA256SUMS" | \
         grep "systemd-age-creds-${SAC_VERSION}-1.${RPM_ARCH}.rpm" | sha256sum -c && \

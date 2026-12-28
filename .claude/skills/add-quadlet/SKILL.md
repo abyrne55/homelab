@@ -70,6 +70,8 @@ For credential access, use the hardcoded `/run/` path — **not** `%t/`. In user
 LoadCredential=credential-name:/run/systemd-age-creds.sock
 ```
 
+Whenever you add a `LoadCredential=` line, create or update that secret's ACL (`<credential-name>.age.acl` in `homelab-secrets`) so it lists the UID of the unit's account (`0` for system units). Without access the unit still starts, but with an empty credential.
+
 ## 6. Add service state directory to `service-state-dirs.conf`
 
 **File:** `usr/lib/tmpfiles.d/service-state-dirs.conf`

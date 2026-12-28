@@ -160,6 +160,8 @@ Secrets are encrypted with `age` and decrypted on-demand by `systemd` and `syste
 - Credentials available at `/run/credentials/service-name/credential-name`
 - System units: `LoadCredential=name:%t/systemd-age-creds.sock` (`%t` = `/run` in system context)
 - User units (quadlets): use hardcoded `/run/systemd-age-creds.sock` — `%t` expands to `/run/user/<uid>` in user context, not `/run`
+- Access control: `<name>.age.acl` in `homelab-secrets` lists the UIDs allowed to read `<name>.age`, one per line. UID `0` is not implicit: list `0` for system units (they connect as root, even with `User=`); user units and rootless quadlets connect as the owning account
+- A denied unit still starts, with an empty credential. If a credential is empty, look for `denied` in `hl logs -s systemd-age-creds`
 
 ## Important Commands
 
