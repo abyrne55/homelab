@@ -4,7 +4,7 @@ After=homelab-config-sync.service
 ConditionPathIsDirectory=/var/lib/homelab-config/configarr
 
 [Container]
-Image=ghcr.io/raydak-labs/configarr:1.44.2@sha256:e7dcbeaff38558c27da0f7544609912a75e7ec56cb8cbf32cb14f115d5cf0b27
+Image=ghcr.io/raydak-labs/configarr:1.45.1@sha256:92d7a73661c44c3a44f07927fec4ede1662a20045eb0195ed7eec4342395690f
 NoNewPrivileges=true
 DropCapability=all
 
